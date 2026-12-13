@@ -302,6 +302,7 @@ The miner checks whether each pool accepts stale shares and adjusts submissions 
 | `--quantus-kernel` 1/2 | Choose Quantus kernel: `1` is default, `2` is efficient where available. | `1` |
 | `--noid-kernel` 1/2 | Choose Noid kernel: `1` is default, `2` is efficient where available. | `1` |
 | `--neb-folder` DIR | Folder where the miner stores and reads `neb-datasets.bin` for Nebhash. | Next to the miner |
+| `--neb-protocol` MODE | Nebhash pool protocol: `auto`, `pearl`, `neb-pool`, or `suprnova`. | `auto` |
 | `--neb-dataset` URL | Custom HTTPS URL for the Nebhash dataset (`neb-datasets.bin` or ZIP). | Official NEB release |
 | `--neb-sha256sum` HASH | Expected SHA-256 (`HEX` or `sha256:HEX`) of the Nebhash dataset or ZIP. | Built-in hash |
 | `--nebhash-memlimit` N or LIST | Cap Nebhash VRAM usage at `1..100`% of total GPU memory. On Windows, automatic mode stays within the WDDM budget; set lower to leave room for desktop apps, or `100` to override the cap. | Automatic |
@@ -358,7 +359,7 @@ Start the miner with `--ui-enable-hotkeys` to adjust settings live in the full-s
 
 - `0`..`9` (or `Ctrl+0`..`Ctrl+9` for GPUs `10`..`19`) — select a GPU (`Esc` to unselect)
 - `c` / `Shift+C` — core clock offset (- / + 5 MHz)
-- `v` / `Shift+V` — core voltage offset, or target voltage when `--gpu-vddc` is set (steps by the card's voltage grid or 5 mV)
+- `v` / `Shift+V` — core voltage offset, or target voltage when `--gpu-vddc` is set (steps by the card's voltage grid or step, else 5 mV)
 - `x` / `Shift+X` — XBAR clock offset (- / + 5 MHz)
 - `m` / `Shift+M` — MSVDD voltage offset (- / + 5 mV)
 - `w` / `Shift+W` — power limit (- / + 5 W, or % on AMD Windows; requires `--gpu-powerlimit`)
@@ -467,6 +468,10 @@ Use **Page Up / Page Down**, **Up / Down**, **Home / End** or the mouse wheel to
 When reporting a problem, include the miner version, operating system, GPU model, driver version, algorithm and relevant log lines. Remove passwords and proxy credentials before sharing logs.
 
 ## License
+
+WildRig, including its binaries, embedded GPU kernels, optimizations and related materials, is proprietary software and the intellectual property of its authors. All rights not expressly granted are reserved. You are granted a limited, non-exclusive, revocable license to use unmodified official releases of WildRig for cryptocurrency mining and to adapt the accompanying launch scripts and configuration examples for running it.
+
+Except to the extent expressly permitted by applicable law, you may not reverse engineer, decompile, disassemble, decrypt, dump, extract or otherwise attempt to derive source code, GPU kernels or internal logic from WildRig; modify, patch, tamper with or create derivative works of its binaries; bypass, disable or circumvent any developer fee, integrity check or protection mechanism; or sell, sublicense, repackage, rebrand or redistribute modified versions of WildRig without prior written permission.
 
 WildRig and its accompanying scripts and configuration examples are provided "AS IS", without warranty of any kind, express or implied, including warranties of merchantability, fitness for a particular purpose and non-infringement. You use them entirely at your own risk. To the maximum extent permitted by applicable law, the authors and contributors are not liable for any claims, damages or losses arising from their use, including hardware damage, data loss, electricity costs or lost mining income.
 
