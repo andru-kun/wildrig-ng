@@ -138,17 +138,21 @@ Use the name in the first column with `--algo`. **Yes** means supported on compa
 | Algorithm | Coin | Developer fee | NVIDIA | AMD | Intel Arc |
 | --- | --- | --- | --- | --- | --- |
 | `autolykos2` | Ergo | 0% | Yes | Yes | Yes |
-| `kawpow` | Ravencoin | 1% | Yes | Yes | Yes |
-| `nebhash` | NEB | 2% | Pascal or newer (except Tesla P100) | Yes | — |
-| `nexapow` | Nexa | 1% | Yes | Yes | Yes |
-| `noid` | Parano1d | 2% | Volta or newer | RDNA 1–4 | — |
+| `kawpow` | Ravencoin | 0% | Yes | Yes | Yes |
+| `nebhash` | NEB | 2% / 0%* | Pascal or newer (except Tesla P100) | Yes | — |
+| `nexapow` | Nexa | 0% | Yes | Yes | Yes |
+| `noid` | Parano1d | 0% | Volta or newer | RDNA 1–4 | — |
 | `octopus` | Conflux | 0% | Yes | — | — |
-| `pearlhash` | Pearl | 0% | Pascal or newer (except Tesla P100) | RDNA 1–4 | Yes |
-| `progpowz` | Zano | 1% | Yes | Yes | Yes |
-| `qhash` | Qubitcoin | 2% | Yes | Yes | Yes |
-| `quantus` | Quantus | 2% | Yes | Yes | Yes |
+| `pearlhash` | Pearl | 0%\*\* | Pascal or newer (except Tesla P100) | RDNA 1–4 | Yes |
+| `progpowz` | Zano | 0% | Yes | Yes | Yes |
+| `qhash` | Qubitcoin | 0% | Yes | Yes | Yes |
+| `quantus` | Quantus | 0% | Yes | Yes | Yes |
 | `sha256d` | Bitcoin | 0% | Yes | Yes | Yes |
-| `xelishashv3` | Xelis | 1% | Yes | Yes | Yes |
+| `xelishashv3` | Xelis | 0% | Yes | Yes | Yes |
+
+\* For `nebhash`, 0% developer fee applies only on [Pearlhash.io](https://pearlhash.io/coins/nebius).
+
+\*\* For `pearlhash`, 0% developer fee applies only on [Pearlhash.io](https://pearlhash.io/coins/pearl).
 
 Compatibility notes:
 
@@ -457,7 +461,7 @@ Use **Page Up / Page Down**, **Up / Down**, **Home / End** or the mouse wheel to
 | Missing kernel / unsupported GPU | Check the algorithm and family tables. Your card may be detected but unable to run the chosen algorithm. Check that your miner version supports this combination. |
 | Not enough GPU memory / DAG allocation failed | Close other GPU applications and check the block/epoch memory requirement. Lower intensity may reduce memory use, but cannot reduce the size of the required DAG. |
 | Cannot connect to a pool | Check hostname, port, TCP versus TLS, proxy settings and network access. Add a backup pool. |
-| `Can't connect to a devfee pool` | Check network access, DNS, TLS and proxy settings, and the system clock. The miner retries automatically. |
+| `Can't fetch dev-fee info` / `Can't connect to a devfee pool` | Check network access, DNS, TLS and proxy settings, and the system clock. If only dev-fee info is unreachable, mining continues with the built-in dev-fee while the miner retries automatically. |
 | Login rejected | Check the coin's wallet format, pool account rules, worker syntax and required password. |
 | Repeated invalid shares / self-test failure | Return clocks, offsets and voltage to stock, check driver compatibility and read the exact error. |
 | GPU pauses with `HOT` or `OC FAIL` | For **HOT**, check cooling, fans and power settings. For **OC FAIL**, check your core clock lock, offset and undervolt (or check if another OC tool is overriding clocks). |
