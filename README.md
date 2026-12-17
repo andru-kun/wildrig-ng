@@ -19,7 +19,7 @@ Algorithm availability depends on your GPU, driver and miner version. Check the 
 
 ## Quick start
 
-You need a supported GPU with its vendor driver installed, a wallet for the coin you want to mine, and the pool's connection details. For AMD and Intel cards, install a driver that includes OpenCL support. AMD Instinct accelerators need Linux with ROCm and its OpenCL runtime.
+You need a supported GPU with its vendor driver installed, a wallet for the coin you want to mine, and the pool's connection details. For AMD and Intel cards, install a driver that includes OpenCL support.
 
 1. Extract the miner into a folder.
 2. Open a terminal in that folder, or create a launch script using an example below.
@@ -105,17 +105,6 @@ Available algorithms depend on the model and free GPU memory.
 
 Older **GCN 2/3** cards, including Hawaii and Fiji models, can use **KawPow** and **ProgPowZ**. The other listed algorithms require newer AMD cards.
 
-#### AMD Instinct accelerators
-
-| Architecture | Supported models |
-| --- | --- |
-| **CDNA 1** | Instinct **MI100** |
-| **CDNA 2** | Instinct **MI210**, **MI250**, **MI250X** |
-| **CDNA 3** | Instinct **MI300A**, **MI300X**, **MI308X**, **MI325X** |
-| **CDNA 4** | Instinct **MI350X**, **MI355X** |
-
-Instinct accelerators run on **Linux with ROCm** only. They can mine every AMD algorithm except **PearlHash**, **Noid** and **Nebhash**. An MI250 or MI250X appears as two GPUs. The MI300A is used like a discrete card, although its memory is shared with the CPU.
-
 ### Intel Arc
 
 | Generation | Graphics cards |
@@ -159,7 +148,6 @@ Compatibility notes:
 - NVIDIA support generally starts with Pascal (GTX 10 series).
 - AMD support starts with Polaris for algorithms other than KawPow/ProgPowZ.
 - Noid supports RDNA 1–4 with an OpenCL driver. It has been validated on RX 5600 XT, RX 6800 XT, RX 7900 XTX and RX 9070 XT. Other models in these families, including RX 9060 XT (`gfx1200`), have not yet been validated.
-- AMD Instinct accelerators (CDNA 1–4) need Linux with ROCm and support every AMD algorithm except PearlHash, Noid and Nebhash.
 - Nebhash uses the network's `neb-datasets.bin` dataset, which the miner downloads and verifies automatically on startup next to the executable. Use `--neb-folder` to store it elsewhere or copy `neb-datasets.bin` there manually on offline rigs.
 - Autolykos2 currently needs at least 8 GB of GPU memory, and its requirement grows over time. Check that your card has enough free memory before mining.
 - Use the pool address and port provided for your chosen coin and algorithm.
@@ -347,7 +335,7 @@ For options accepting a list, a single value applies to all selected GPUs. Multi
 | `--gpu-fan-min` N or LIST | Minimum fan speed for `--gpu-fan-target`. | `0..100`%; default `10` |
 | `--gpu-fan-max` N or LIST | Maximum fan speed for `--gpu-fan-target`. | `0..100`%; default `100` |
 | `--gpu-reset-oc` | Reset clocks, offsets, voltage, XBAR and MSVDD settings to driver defaults at startup before applying options. Does not reset power limits or fans. | Off |
-| `--gpu-delay-oc` SECONDS | Delay applying `--gpu-core-offset`, `--gpu-vddc` and `--gpu-vddc-offset` after startup. | `0..3600`; default `0` |
+| `--gpu-delay-oc` [SECONDS] | Delay applying `--gpu-core-offset`, `--gpu-vddc` and `--gpu-vddc-offset` after startup. | `0..3600`; default `0` (`5` without a value) |
 | `--gpu-no-oc-monitor` | Disable automatic clock-lock monitoring (no relock, rollback or **OC FAIL** pause if a clock runs above its lock). | Off |
 
 Practical notes:
